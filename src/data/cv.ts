@@ -2,32 +2,32 @@
 
 export type SkillGroup = 'Frontend' | 'Backend' | 'Tooling & quality';
 
-export interface Skill {
+export type Skill = {
   id: string;
   label: string;
   group: SkillGroup;
-}
+};
 
-export interface Evidence {
+export type Evidence = {
   company: string;
   text: string;
   skills: string[]; // Skill ids
-}
+};
 
-export interface Win {
+export type Win = {
   before: string;
   after: string;
   note: string;
-}
+};
 
-export interface Stat {
+export type Stat = {
   value: string;
   label: string;
-}
+};
 
 export type CaseVisual = 'build-bars' | 'themes' | 'flow' | 'screenshot';
 
-export interface CaseStudy {
+export type CaseStudy = {
   tag: string;
   title: string;
   problem: string;
@@ -43,14 +43,14 @@ export interface CaseStudy {
   imageAlt?: string;
   featured?: boolean;
   links: { label: string; href: string }[];
-}
+};
 
-export interface Job {
+export type Job = {
   dates: string;
   role: string;
   company: string;
   location: string;
-}
+};
 
 export const profile = {
   name: 'Julius Calahi',
@@ -64,8 +64,8 @@ export const profile = {
   siteUrl: 'https://jcalahi.github.io',
   links: {
     github: 'https://github.com/jcalahi',
-    linkedin: '', // TODO: add your LinkedIn URL
-    upwork: '', // TODO: add your Upwork profile URL
+    linkedin: 'https://www.linkedin.com/in/julius-c-2a07a1110/',
+    upwork: 'https://www.upwork.com/freelancers/~0132795a0b741ae804',
   },
   education: 'Computer Science, AMA Computer College, Makati (4th year, not completed)',
   availability: 'Comfortable with async collaboration and flexible hours across time zones.',

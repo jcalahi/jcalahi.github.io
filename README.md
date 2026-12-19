@@ -8,7 +8,7 @@ Built with [Astro](https://astro.build), React (TSX islands), TypeScript and Tai
 
 Everything on the page comes from one typed file: **`src/data/cv.ts`**. Edit your summary, skills, case studies, jobs or links there, and the page updates.
 
-Search the file for `TODO` to find the placeholders still to fill in (LinkedIn and Upwork links, case study results, the AI project).
+Search the file for `TODO` to find the placeholders still to fill in (case study results, the AI project).
 
 - **CV download:** replace `public/julius-calahi-cv.pdf` with your latest PDF (keep the file name).
 - **Case study screenshot:** put an image in `public/work/` and set `image: '/work/your-file.png'` on that case study.

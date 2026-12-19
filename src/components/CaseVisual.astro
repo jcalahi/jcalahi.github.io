@@ -1,0 +1,79 @@
+---
+import type { CaseStudy } from '../data/cv';
+
+interface Props {
+  study: CaseStudy;
+}
+
+const { study } = Astro.props;
+---
+
+{
+  study.visual === 'build-bars' && (
+    <div class="flex aspect-video flex-col justify-center gap-5 bg-soft p-8">
+      <div class="flex flex-col gap-2">
+        <span class="text-[13px] text-muted">Webpack build</span>
+        <div class="h-3.5 w-full rounded-full bg-[#b9b9b3]" />
+        <span class="font-display text-[22px] font-semibold text-muted">{study.bars?.before}</span>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="text-[13px] text-muted">Rspack build</span>
+        <div class="h-3.5 w-[35%] rounded-full bg-accent" />
+        <span class="font-display text-[22px] font-semibold">{study.bars?.after}</span>
+      </div>
+    </div>
+  )
+}
+
+{
+  study.visual === 'themes' && (
+    <div aria-hidden="true" class="grid aspect-video grid-cols-2">
+      {[
+        { bg: 'bg-white border-r border-[#e6e6e1]', head: 'bg-ink', line: 'bg-[#d4d4cf]', box: 'border-[#e6e6e1]', btn: 'bg-accent' },
+        { bg: 'bg-[#161616]', head: 'bg-[#f2f2ee]', line: 'bg-[#444441]', box: 'border-[#333331]', btn: 'bg-accent-light' },
+      ].map((t) => (
+        <div class={`flex flex-col gap-2.5 p-7 ${t.bg}`}>
+          <div class={`h-3 w-1/2 rounded-md ${t.head}`} />
+          <div class={`h-2 w-4/5 rounded ${t.line}`} />
+          <div class={`h-2 w-[65%] rounded ${t.line}`} />
+          <div class={`mt-2 flex-1 rounded-[10px] border ${t.box}`} />
+          <div class={`h-7 w-2/5 rounded-full ${t.btn}`} />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+{
+  study.visual === 'flow' && (
+    <ol class="flex aspect-video flex-col items-center justify-center gap-1 bg-soft p-5 text-sm font-medium">
+      {study.flow?.map((step, i, all) => (
+        <>
+          <li
+            class={`min-w-40 rounded-[10px] px-4 py-2 text-center ${
+              i === all.length - 1 ? 'bg-ink text-white' : 'border border-[#d4d4cf] bg-white'
+            }`}
+          >
+            {step}
+          </li>
+          {i < all.length - 1 && (
+            <li aria-hidden="true" class="leading-none text-muted">
+              ↓
+            </li>
+          )}
+        </>
+      ))}
+    </ol>
+  )
+}
+
+{
+  study.visual === 'screenshot' &&
+    (study.image ? (
+      <img src={study.image} alt={study.imageAlt ?? ''} class="aspect-video w-full object-cover" loading="lazy" />
+    ) : (
+      <div class="flex aspect-video items-center justify-center bg-[#262624] text-sm text-[#b5b5b0]">
+        Screenshot coming soon
+      </div>
+    ))
+}

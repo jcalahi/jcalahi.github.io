@@ -1,0 +1,50 @@
+---
+import { profile, wins } from '../data/cv';
+
+const nav = [
+  { href: '#skills', label: 'Skills' },
+  { href: '#work', label: 'Work' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<nav class="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-4 px-8 py-6">
+  <div class="flex min-w-0 flex-col gap-1">
+    <a href="#top" class="font-display text-[32px] leading-[1.1] font-bold tracking-[-0.02em] no-underline">
+      {profile.name}
+    </a>
+    <p class="text-sm text-muted">{profile.location}</p>
+    <p class="text-sm font-medium tracking-[0.02em] text-accent">{profile.stack.join(' · ')}</p>
+  </div>
+  <div class="flex flex-wrap items-center gap-6 text-[15px]">
+    {nav.map((n) => <a href={n.href} class="hover:text-accent">{n.label}</a>)}
+    <a href={profile.cvPdf} download class="rounded-full bg-ink px-[18px] py-[11px] font-medium text-white hover:bg-accent">
+      Download CV
+    </a>
+  </div>
+</nav>
+
+<header id="top" class="mx-auto flex max-w-[1120px] flex-wrap items-start gap-12 px-8 pt-10 pb-14">
+  <div class="flex min-w-0 flex-[1_1_460px] flex-col gap-4">
+    <h1 class="font-display text-[clamp(44px,5vw,64px)] leading-[1.05] font-semibold tracking-[-0.03em]">
+      {profile.title}
+    </h1>
+    <p class="max-w-[560px] text-lg text-body">{profile.summary}</p>
+  </div>
+  <div class="flex min-w-0 flex-[1_1_380px] flex-col gap-3">
+    <h2 class="text-[13px] font-semibold tracking-[0.08em] text-muted uppercase">Before → after</h2>
+    <ul class="flex flex-col border-b border-line">
+      {
+        wins.map((w) => (
+          <li class="flex flex-col gap-1 border-t border-line py-4">
+            <span class="font-display text-[22px] font-semibold tracking-[-0.02em]">
+              <span class="font-medium text-muted">{w.before}</span> → {w.after}
+            </span>
+            <span class="text-sm text-muted">{w.note}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>

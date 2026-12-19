@@ -1,22 +1,21 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import type { Evidence, Skill, SkillGroup } from '../data/cv';
 
-interface Props {
+type Props = {
   skills: Skill[];
   evidence: Evidence[];
   initial?: string;
-}
+};
 
 const GROUPS: SkillGroup[] = ['Frontend', 'Backend', 'Tooling & quality'];
 
 export default function Skills({ skills, evidence, initial = 'react' }: Props) {
   const [picked, setPicked] = useState(initial);
 
-  const counts = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const e of evidence) for (const id of e.skills) map.set(id, (map.get(id) ?? 0) + 1);
-    return map;
-  }, [evidence]);
+  const counts = new Map<string, number>();
+  for (const e of evidence) {
+    for (const id of e.skills) counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
 
   const active = skills.find((s) => s.id === picked);
   const items = evidence.filter((e) => e.skills.includes(picked));

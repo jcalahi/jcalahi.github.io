@@ -1,0 +1,62 @@
+---
+import { caseStudies } from '../data/cv';
+import CaseVisual from './CaseVisual.astro';
+---
+
+<section id="work" class="mx-auto flex max-w-[1120px] flex-col gap-10 px-8 pt-22">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h2 class="font-display text-[44px] leading-[1.05] font-semibold tracking-[-0.03em]">Selected work</h2>
+    <p class="text-[15px] text-muted">The problem, what I did, and what changed.</p>
+  </div>
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] gap-8">
+    {
+      caseStudies.map((s) => {
+        const dark = s.featured;
+        const links = s.links.filter((l) => l.href);
+        return (
+          <article
+            class={`flex flex-col overflow-hidden rounded-2xl ${
+              dark ? 'bg-ink text-white' : 'border border-[#e6e6e1] bg-white'
+            }`}
+          >
+            <CaseVisual study={s} />
+            <div class="flex flex-col gap-3.5 p-7">
+              <span
+                class={`text-xs font-semibold tracking-[0.06em] uppercase ${dark ? 'text-accent-light' : 'text-accent'}`}
+              >
+                {s.tag}
+              </span>
+              <h3 class="font-display text-[26px] leading-[1.15] font-semibold tracking-[-0.02em]">{s.title}</h3>
+              <dl class="flex flex-col gap-2.5 text-[15px]">
+                {[
+                  ['Problem', s.problem],
+                  ['What I did', s.did],
+                  ['Result', s.result],
+                ].map(([term, desc]) => (
+                  <div>
+                    <dt class="font-semibold">{term}</dt>
+                    <dd class={dark ? 'text-[#c9c9c4]' : 'text-body'}>{desc}</dd>
+                  </div>
+                ))}
+              </dl>
+              {links.length > 0 && (
+                <div class="mt-1 flex flex-wrap gap-5">
+                  {links.map((l) => (
+                    <a
+                      href={l.href}
+                      class={`text-[15px] font-medium underline underline-offset-4 ${
+                        dark ? 'text-white hover:text-accent-light' : 'hover:text-accent'
+                      }`}
+                    >
+                      {l.label} →
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>

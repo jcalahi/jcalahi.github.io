@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Skills from '../components/Skills.tsx';
+import SelectedWork from '../components/SelectedWork.astro';
+import { evidence, jobs, profile, skills, stats } from '../data/cv';
+
+const socials = [
+  { label: 'LinkedIn', href: profile.links.linkedin },
+  { label: 'GitHub', href: profile.links.github },
+  { label: 'Upwork', href: profile.links.upwork },
+].filter((s) => s.href);
+---
+
+<Base>
+  <Header />
+
+  <section id="skills" class="border-y border-[#e6e6e1] bg-white">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-10 px-8 pt-16 pb-22">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="font-display text-[44px] leading-[1.05] font-semibold tracking-[-0.03em]">Skills, with receipts.</h2>
+        <p class="text-[15px] text-muted">Pick a skill to see where I used it.</p>
+      </div>
+      <Skills client:visible skills={skills} evidence={evidence} />
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-[1120px] px-8 pt-18">
+    <dl class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] border-t border-line">
+      {
+        stats.map((s) => (
+          <div class="flex flex-col-reverse pt-6 pr-6">
+            <dt class="mt-2 text-sm text-muted">{s.label}</dt>
+            <dd class="font-display text-5xl leading-none font-semibold tracking-[-0.03em]">{s.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <SelectedWork />
+
+  <section id="experience" class="mx-auto flex max-w-[1120px] flex-col gap-8 px-8 py-22">
+    <h2 class="font-display text-[44px] leading-[1.05] font-semibold tracking-[-0.03em]">Experience</h2>
+    <ol class="flex flex-col">
+      {
+        jobs.map((j) => (
+          <li class="flex flex-wrap items-baseline gap-x-8 gap-y-2 border-t border-line py-5">
+            <span class="flex-[0_0_200px] text-sm text-muted tabular-nums">{j.dates}</span>
+            <div class="min-w-0 flex-[1_1_360px]">
+              <div class="text-lg font-semibold">{j.role}</div>
+              <div class="text-[15px] text-body">{j.company}</div>
+            </div>
+            <span class="text-sm text-muted">{j.location}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="text-sm text-muted">{profile.education}</p>
+  </section>
+
+  <footer id="contact" class="bg-ink text-white">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-7 px-8 py-24">
+      <h2 class="font-display text-[clamp(40px,6vw,72px)] leading-none font-semibold tracking-[-0.035em]">
+        Let’s build something.
+      </h2>
+      <a
+        href={`mailto:${profile.email}`}
+        class="w-fit text-2xl font-medium text-white underline underline-offset-[6px] hover:text-accent-light"
+      >
+        {profile.email}
+      </a>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={profile.cvPdf}
+          download
+          class="rounded-full bg-white px-5 py-3 font-medium text-ink hover:bg-accent-light">Download CV (PDF)</a
+        >
+        {
+          socials.map((s) => (
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-full border border-[#5a5a57] px-5 py-3 text-white hover:border-white"
+            >
+              {s.label}
+            </a>
+          ))
+        }
+      </div>
+      <p class="mt-6 text-sm text-[#a3a39e]">{profile.availability}</p>
+    </div>
+  </footer>
+</Base>

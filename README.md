@@ -6,9 +6,9 @@ Built with [Astro](https://astro.build), React (TSX islands), TypeScript and Tai
 
 ## Updating content
 
-Everything on the page comes from one typed file: **`src/data/cv.ts`**. Edit your summary, skills, case studies, jobs or links there, and the page updates.
+Everything on the page comes from one typed file: **`src/data/cv.ts`**. Edit your summary, skills, case studies, jobs, coursework or links there, and the page updates.
 
-Search the file for `TODO` to find the placeholders still to fill in (case study results, the AI project).
+Case studies marked `draft: true` are kept in the file but not shown on the site. Search for `TODO` to find what they still need, then remove the `draft` line to publish them.
 
 - **CV download:** replace `public/julius-calahi-cv.pdf` with your latest PDF (keep the file name).
 - **Case study screenshot:** put an image in `public/work/` and set `image: '/work/your-file.png'` on that case study.

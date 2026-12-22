@@ -1,16 +1,17 @@
 ---
 import { caseStudies } from '../data/cv';
 import CaseVisual from './CaseVisual.astro';
+
+const published = caseStudies.filter((s) => !s.draft);
 ---
 
 <section id="work" class="mx-auto flex max-w-[1120px] flex-col gap-10 px-8 pt-22">
   <div class="flex flex-wrap items-end justify-between gap-4">
     <h2 class="font-display text-[44px] leading-[1.05] font-semibold tracking-[-0.03em]">Selected work</h2>
-    <p class="text-[15px] text-muted">The problem, what I did, and what changed.</p>
   </div>
   <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] gap-8">
     {
-      caseStudies.map((s) => {
+      published.map((s) => {
         const dark = s.featured;
         const links = s.links.filter((l) => l.href);
         return (
@@ -32,7 +33,7 @@ import CaseVisual from './CaseVisual.astro';
                   ['Problem', s.problem],
                   ['What I did', s.did],
                   ['Result', s.result],
-                ].map(([term, desc]) => (
+                ].filter(([, desc]) => desc).map(([term, desc]) => (
                   <div>
                     <dt class="font-semibold">{term}</dt>
                     <dd class={dark ? 'text-[#c9c9c4]' : 'text-body'}>{desc}</dd>

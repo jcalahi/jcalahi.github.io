@@ -7,7 +7,7 @@ type Props = {
   initial?: string;
 };
 
-const GROUPS: SkillGroup[] = ['Frontend', 'Backend', 'Tooling & quality'];
+const GROUPS: SkillGroup[] = ['Frontend', 'Backend', 'AI engineering', 'Tooling & quality'];
 
 export default function Skills({ skills, evidence, initial = 'react' }: Props) {
   const [picked, setPicked] = useState(initial);

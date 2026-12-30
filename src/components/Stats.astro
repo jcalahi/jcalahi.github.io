@@ -6,10 +6,10 @@ import Container from './Container.astro';
 <Container class="pt-18">
   <dl class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] border-t border-line">
     {
-      stats.map((s) => (
+      stats.map((stat) => (
         <div class="flex flex-col-reverse pt-6 pr-6">
-          <dt class="mt-2 text-sm text-muted">{s.label}</dt>
-          <dd class="font-display text-5xl leading-none font-semibold tracking-[-0.03em]">{s.value}</dd>
+          <dt class="mt-2 text-sm text-muted">{stat.label}</dt>
+          <dd class="font-display text-5xl leading-none font-semibold tracking-[-0.03em]">{stat.value}</dd>
         </div>
       ))
     }

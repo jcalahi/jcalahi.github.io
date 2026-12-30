@@ -21,14 +21,14 @@ import Container from './Container.astro';
         class="rounded-full bg-white px-5 py-3 font-medium text-ink hover:bg-accent-light">Download CV (PDF)</a
       >
       {
-        profile.links.map((s) => (
+        profile.links.map((link) => (
           <a
-            href={s.href}
+            href={link.href}
             target="_blank"
             rel="noopener noreferrer"
             class="rounded-full border border-[#5a5a57] px-5 py-3 text-white hover:border-white"
           >
-            {s.label}
+            {link.label}
           </a>
         ))
       }

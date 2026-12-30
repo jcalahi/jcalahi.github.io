@@ -4,35 +4,35 @@ import CaseVisual from './CaseVisual.astro';
 import Container from './Container.astro';
 import SectionHeading from './SectionHeading.astro';
 
-const published = caseStudies.filter((s) => !s.draft);
+const published = caseStudies.filter((study) => !study.draft);
 ---
 
 <Container as="section" id="work" class="flex flex-col gap-10 pt-22">
   <SectionHeading>Selected work</SectionHeading>
   <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] gap-8">
     {
-      published.map((s) => {
-        const dark = s.featured;
-        const links = s.links.filter((l) => l.href);
+      published.map((study) => {
+        const dark = study.featured;
+        const links = study.links.filter((link) => link.href);
         return (
           <article
             class={`flex flex-col overflow-hidden rounded-2xl ${
-              dark ? 'bg-ink text-white' : 'border border-[#e6e6e1] bg-white'
+              dark ? 'bg-ink text-white' : 'border border-line-soft bg-white'
             }`}
           >
-            <CaseVisual visual={s.visual} />
+            <CaseVisual visual={study.visual} />
             <div class="flex flex-col gap-3.5 p-7">
               <span
                 class={`text-xs font-semibold tracking-[0.06em] uppercase ${dark ? 'text-accent-light' : 'text-accent'}`}
               >
-                {s.tag}
+                {study.tag}
               </span>
-              <h3 class="font-display text-[26px] leading-[1.15] font-semibold tracking-[-0.02em]">{s.title}</h3>
+              <h3 class="font-display text-[26px] leading-[1.15] font-semibold tracking-[-0.02em]">{study.title}</h3>
               <dl class="flex flex-col gap-2.5 text-[15px]">
                 {[
-                  ['Problem', s.problem],
-                  ['What I did', s.did],
-                  ['Result', s.result],
+                  ['Problem', study.problem],
+                  ['What I did', study.did],
+                  ['Result', study.result],
                 ].filter(([, desc]) => desc).map(([term, desc]) => (
                   <div>
                     <dt class="font-semibold">{term}</dt>
@@ -42,14 +42,14 @@ const published = caseStudies.filter((s) => !s.draft);
               </dl>
               {links.length > 0 && (
                 <div class="mt-1 flex flex-wrap gap-5">
-                  {links.map((l) => (
+                  {links.map((link) => (
                     <a
-                      href={l.href}
+                      href={link.href}
                       class={`text-[15px] font-medium underline underline-offset-4 ${
                         dark ? 'text-white hover:text-accent-light' : 'hover:text-accent'
                       }`}
                     >
-                      {l.label} →
+                      {link.label} →
                     </a>
                   ))}
                 </div>

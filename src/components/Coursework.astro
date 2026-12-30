@@ -4,16 +4,16 @@ import Container from './Container.astro';
 import SectionHeading from './SectionHeading.astro';
 ---
 
-<section id="coursework" class="border-t border-[#e6e6e1] bg-white">
+<section id="coursework" class="border-t border-line-soft bg-white">
   <Container class="grid gap-x-12 gap-y-14 py-18 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
     <div class="flex flex-col gap-6">
       <SectionHeading size="sm">AI engineering coursework</SectionHeading>
       <ul class="flex flex-col gap-5">
         {
-          courses.map((c) => (
+          courses.map((course) => (
             <li>
-              <p class="font-medium">{c.title}</p>
-              <p class="text-sm text-muted">{c.by}</p>
+              <p class="font-medium">{course.title}</p>
+              <p class="text-sm text-muted">{course.by}</p>
             </li>
           ))
         }

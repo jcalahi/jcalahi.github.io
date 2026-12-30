@@ -10,12 +10,12 @@ export default function Skills({ skills, evidence }: Props) {
   const [picked, setPicked] = useState<SkillId>('react');
 
   const counts = new Map<SkillId, number>();
-  for (const e of evidence) {
-    for (const id of e.skills) counts.set(id, (counts.get(id) ?? 0) + 1);
+  for (const item of evidence) {
+    for (const id of item.skills) counts.set(id, (counts.get(id) ?? 0) + 1);
   }
 
-  const active = skills.find((s) => s.id === picked);
-  const items = evidence.filter((e) => e.skills.includes(picked));
+  const active = skills.find((skill) => skill.id === picked);
+  const items = evidence.filter((item) => item.skills.includes(picked));
 
   return (
     <div className="flex flex-wrap items-start gap-12">
@@ -25,24 +25,24 @@ export default function Skills({ skills, evidence }: Props) {
             <h3 className="text-[13px] font-semibold tracking-[0.08em] text-muted uppercase">{group}</h3>
             <div className="flex flex-wrap gap-2.5">
               {skills
-                .filter((s) => s.group === group)
-                .map((s) => {
-                  const on = s.id === picked;
+                .filter((skill) => skill.group === group)
+                .map((skill) => {
+                  const on = skill.id === picked;
                   return (
                     <button
-                      key={s.id}
+                      key={skill.id}
                       type="button"
                       aria-pressed={on}
                       aria-controls="skill-evidence"
-                      onClick={() => setPicked(s.id)}
+                      onClick={() => setPicked(skill.id)}
                       className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 py-2.5 text-base font-medium transition-colors motion-reduce:transition-none ${
                         on
                           ? 'border-ink bg-ink text-white'
-                          : 'border-[#d4d4cf] bg-white text-ink hover:border-ink'
+                          : 'border-line-strong bg-white text-ink hover:border-ink'
                       }`}
                     >
-                      {s.label}
-                      <span className="text-[13px] opacity-70">{counts.get(s.id) ?? 0}</span>
+                      {skill.label}
+                      <span className="text-[13px] opacity-70">{counts.get(skill.id) ?? 0}</span>
                     </button>
                   );
                 })}
@@ -63,10 +63,10 @@ export default function Skills({ skills, evidence }: Props) {
           </span>
         </div>
         <ul className="flex flex-col">
-          {items.map((e) => (
-            <li key={e.text} className="flex flex-col gap-1 border-t border-[#e2e2dc] py-4">
-              <span className="text-xs font-semibold tracking-[0.06em] text-accent uppercase">{e.company}</span>
-              <span className="text-base text-[#1d1d1b]">{e.text}</span>
+          {items.map((item) => (
+            <li key={item.text} className="flex flex-col gap-1 border-t border-line-soft py-4">
+              <span className="text-xs font-semibold tracking-[0.06em] text-accent uppercase">{item.company}</span>
+              <span className="text-base text-ink">{item.text}</span>
             </li>
           ))}
         </ul>

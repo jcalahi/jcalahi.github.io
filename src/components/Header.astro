@@ -19,7 +19,7 @@ const nav = [
     <p class="text-sm font-medium tracking-[0.02em] text-accent">{profile.stack.join(' · ')}</p>
   </div>
   <div class="flex flex-wrap items-center gap-6 text-[15px]">
-    {nav.map((n) => <a href={n.href} class="hover:text-accent">{n.label}</a>)}
+    {nav.map((item) => <a href={item.href} class="hover:text-accent">{item.label}</a>)}
     <a href={profile.cvPdf} download class="rounded-full bg-ink px-[18px] py-[11px] font-medium text-white hover:bg-accent">
       Download CV
     </a>
@@ -37,12 +37,12 @@ const nav = [
     <h2 class="text-[13px] font-semibold tracking-[0.08em] text-muted uppercase">Before → after</h2>
     <ul class="flex flex-col border-b border-line">
       {
-        wins.map((w) => (
+        wins.map((win) => (
           <li class="flex flex-col gap-1 border-t border-line py-4">
             <span class="font-display text-[22px] font-semibold tracking-[-0.02em]">
-              <span class="font-medium text-muted">{w.before}</span> → {w.after}
+              <span class="font-medium text-muted">{win.before}</span> → {win.after}
             </span>
-            <span class="text-sm text-muted">{w.note}</span>
+            <span class="text-sm text-muted">{win.note}</span>
           </li>
         ))
       }

@@ -9,7 +9,7 @@ const nav = [
 ];
 ---
 
-<nav class="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-4 px-8 py-6">
+<nav id="top" class="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-4 px-8 py-6">
   <div class="flex min-w-0 flex-col gap-1">
     <a href="#top" class="font-display text-[32px] leading-[1.1] font-bold tracking-[-0.02em] no-underline">
       {profile.name}
@@ -25,7 +25,7 @@ const nav = [
   </div>
 </nav>
 
-<header id="top" class="mx-auto flex max-w-[1120px] flex-wrap items-start gap-12 px-8 pt-10 pb-14">
+<header class="mx-auto flex max-w-[1120px] flex-wrap items-start gap-12 px-8 pt-10 pb-14">
   <div class="flex min-w-0 flex-[1_1_460px] flex-col gap-4">
     <h1 class="font-display text-[clamp(44px,5vw,64px)] leading-[1.05] font-semibold tracking-[-0.03em]">
       {profile.title}

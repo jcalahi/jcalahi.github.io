@@ -4,13 +4,12 @@ import type { Evidence, Skill, SkillGroup } from '../data/cv';
 type Props = {
   skills: Skill[];
   evidence: Evidence[];
-  initial?: string;
 };
 
 const GROUPS: SkillGroup[] = ['Frontend', 'Backend', 'AI engineering', 'Tooling & quality'];
 
-export default function Skills({ skills, evidence, initial = 'react' }: Props) {
-  const [picked, setPicked] = useState(initial);
+export default function Skills({ skills, evidence }: Props) {
+  const [picked, setPicked] = useState('react');
 
   const counts = new Map<string, number>();
   for (const e of evidence) {

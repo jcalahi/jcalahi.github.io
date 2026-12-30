@@ -70,7 +70,6 @@ export const profile = {
     '12+ years building and scaling products across healthcare, digital infrastructure, data centers, fintech and cloud security. Strong in React and TypeScript, with backend work in Node.js and Go. Now expanding into AI engineering with Python, FastAPI, RAG and agents.',
   email: 'juliuscalahi@icloud.com',
   cvPdf: '/julius-calahi-cv.pdf',
-  siteUrl: 'https://jcalahi.github.io',
   links: {
     github: 'https://github.com/jcalahi',
     linkedin: 'https://www.linkedin.com/in/julius-c-2a07a1110/',

@@ -1,0 +1,16 @@
+---
+type Props = {
+  size?: 'lg' | 'sm';
+};
+
+const { size = 'lg' } = Astro.props;
+---
+
+<h2
+  class:list={[
+    'font-display font-semibold tracking-[-0.03em]',
+    size === 'lg' ? 'text-[44px] leading-[1.05]' : 'text-[32px] leading-[1.1]',
+  ]}
+>
+  <slot />
+</h2>

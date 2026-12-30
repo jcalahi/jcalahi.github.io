@@ -1,5 +1,6 @@
 ---
 import { profile, wins } from '../data/cv';
+import Container from './Container.astro';
 
 const nav = [
   { href: '#skills', label: 'Skills' },
@@ -9,7 +10,7 @@ const nav = [
 ];
 ---
 
-<nav id="top" class="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-4 px-8 py-6">
+<Container as="nav" id="top" class="flex flex-wrap items-center justify-between gap-4 py-6">
   <div class="flex min-w-0 flex-col gap-1">
     <a href="#top" class="font-display text-[32px] leading-[1.1] font-bold tracking-[-0.02em] no-underline">
       {profile.name}
@@ -23,9 +24,9 @@ const nav = [
       Download CV
     </a>
   </div>
-</nav>
+</Container>
 
-<header class="mx-auto flex max-w-[1120px] flex-wrap items-start gap-12 px-8 pt-10 pb-14">
+<Container as="header" class="flex flex-wrap items-start gap-12 pt-10 pb-14">
   <div class="flex min-w-0 flex-[1_1_460px] flex-col gap-4">
     <h1 class="font-display text-[clamp(44px,5vw,64px)] leading-[1.05] font-semibold tracking-[-0.03em]">
       {profile.title}
@@ -47,4 +48,4 @@ const nav = [
       }
     </ul>
   </div>
-</header>
+</Container>

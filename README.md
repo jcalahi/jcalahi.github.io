@@ -33,10 +33,17 @@ src/
   layouts/Base.astro         # <head>, SEO and Open Graph tags
   components/
     Header.astro             # name, nav, intro, before → after wins
-    Skills.tsx               # interactive "Skills, with receipts" (React island)
+    SkillsSection.astro      # skills heading, wraps Skills.tsx
+    Skills.tsx               # interactive skill picker (React island)
+    Stats.astro              # headline numbers
     SelectedWork.astro       # case study cards
     CaseVisual.astro         # drawn visuals for case studies
-  pages/index.astro          # the page
+    Experience.astro         # job history
+    Coursework.astro         # AI coursework and education
+    Contact.astro            # footer with email, CV and social links
+    Container.astro          # shared page-width wrapper
+    SectionHeading.astro     # shared section heading
+  pages/index.astro          # the page: the sections, in order
   styles/global.css          # Tailwind theme (colors, fonts)
 public/                      # favicon, CV PDF, og.png
 .github/workflows/deploy.yml # GitHub Pages deploy

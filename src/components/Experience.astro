@@ -1,0 +1,28 @@
+---
+import { jobs } from '../data/cv';
+import Container from './Container.astro';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<Container as="section" id="experience" class="flex flex-col gap-8 py-22">
+  <SectionHeading>Experience</SectionHeading>
+  <ol class="flex flex-col">
+    {
+      jobs.map((j) => (
+        <li class="grid gap-x-12 gap-y-4 border-t border-line py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div class="flex flex-col gap-1">
+            <h3 class="font-display text-[22px] leading-tight font-semibold tracking-[-0.02em]">{j.company}</h3>
+            <p class="font-medium">{j.role}</p>
+            <p class="text-sm text-muted tabular-nums">{j.dates}</p>
+            <p class="text-sm text-muted">{j.location}</p>
+          </div>
+          <ul class="flex list-disc flex-col gap-2 pl-5 text-body marker:text-muted">
+            {j.highlights.map((h) => (
+              <li>{h}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+</Container>

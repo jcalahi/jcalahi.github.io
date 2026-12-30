@@ -20,7 +20,7 @@ const published = caseStudies.filter((s) => !s.draft);
               dark ? 'bg-ink text-white' : 'border border-[#e6e6e1] bg-white'
             }`}
           >
-            <CaseVisual study={s} />
+            <CaseVisual visual={s.visual} />
             <div class="flex flex-col gap-3.5 p-7">
               <span
                 class={`text-xs font-semibold tracking-[0.06em] uppercase ${dark ? 'text-accent-light' : 'text-accent'}`}

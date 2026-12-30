@@ -11,7 +11,7 @@ Everything on the page comes from one typed file: **`src/data/cv.ts`**. Edit you
 Case studies marked `draft: true` are kept in the file but not shown on the site. Search for `TODO` to find what they still need, then remove the `draft` line to publish them.
 
 - **CV download:** replace `public/julius-calahi-cv.pdf` with your latest PDF (keep the file name).
-- **Case study screenshot:** put an image in `public/work/` and set `image: '/work/your-file.png'` on that case study.
+- **Case study screenshot:** put an image in `public/work/` and set `visual: { type: 'screenshot', image: '/work/your-file.png', alt: '...' }` on that case study.
 - **Link preview image:** `public/og.png` (1200×630) is what LinkedIn, Slack and email show when the link is shared.
 
 ## Local development

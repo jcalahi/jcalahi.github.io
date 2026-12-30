@@ -1,17 +1,9 @@
 // All of the site's content lives here. Edit this file to update your CV site.
 
-export type SkillGroup = 'Frontend' | 'Backend' | 'AI engineering' | 'Tooling & quality';
-
-export type Skill = {
-  id: string;
-  label: string;
-  group: SkillGroup;
-};
-
 export type Evidence = {
   company: string;
   text: string;
-  skills: string[]; // Skill ids
+  skills: SkillId[];
 };
 
 export type Win = {
@@ -25,7 +17,13 @@ export type Stat = {
   label: string;
 };
 
-export type CaseVisual = 'build-bars' | 'themes' | 'flow' | 'screenshot';
+/** The picture on a case study card. Each type lists the data it needs. */
+export type Visual =
+  | { type: 'build-bars'; before: string; after: string; afterPercent: number }
+  | { type: 'themes' }
+  | { type: 'flow'; steps: string[] }
+  /** `image` is a path under /public, e.g. '/work/ai-app.png'. Without it, a placeholder is shown. */
+  | { type: 'screenshot'; image?: string; alt: string };
 
 export type CaseStudy = {
   tag: string;
@@ -34,14 +32,7 @@ export type CaseStudy = {
   problem?: string;
   did: string;
   result?: string;
-  visual: CaseVisual;
-  /** For visual 'flow': the steps shown in the diagram. */
-  flow?: string[];
-  /** For visual 'build-bars': the before and after labels. */
-  bars?: { before: string; after: string; afterPercent: number };
-  /** For visual 'screenshot': an image path under /public, e.g. '/work/ai-app.png'. */
-  image?: string;
-  imageAlt?: string;
+  visual: Visual;
   featured?: boolean;
   /** Drafts stay in this file but are not shown on the site. */
   draft?: boolean;
@@ -70,11 +61,11 @@ export const profile = {
     '12+ years building and scaling products across healthcare, digital infrastructure, data centers, fintech and cloud security. Strong in React and TypeScript, with backend work in Node.js and Go. Now expanding into AI engineering with Python, FastAPI, RAG and agents.',
   email: 'juliuscalahi@icloud.com',
   cvPdf: '/julius-calahi-cv.pdf',
-  links: {
-    github: 'https://github.com/jcalahi',
-    linkedin: 'https://www.linkedin.com/in/julius-c-2a07a1110/',
-    upwork: 'https://www.upwork.com/freelancers/~0132795a0b741ae804',
-  },
+  links: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/julius-c-2a07a1110/' },
+    { label: 'GitHub', href: 'https://github.com/jcalahi' },
+    { label: 'Upwork', href: 'https://www.upwork.com/freelancers/~0132795a0b741ae804' },
+  ],
   education: {
     course: 'Computer Science',
     school: 'AMA Computer College, Makati City, Philippines',
@@ -90,7 +81,12 @@ export const wins: Win[] = [
   { before: 'Legacy apps', after: 'micro frontends', note: 'Equinix · across 3 products' },
 ];
 
-export const skills: Skill[] = [
+/** Skill groups, in the order they appear on the page. */
+export const skillGroups = ['Frontend', 'Backend', 'AI engineering', 'Tooling & quality'] as const;
+
+export type SkillGroup = (typeof skillGroups)[number];
+
+export const skills = [
   { id: 'react', label: 'React', group: 'Frontend' },
   { id: 'ts', label: 'TypeScript', group: 'Frontend' },
   { id: 'mfe', label: 'Micro frontends', group: 'Frontend' },
@@ -106,7 +102,10 @@ export const skills: Skill[] = [
   { id: 'build', label: 'Webpack → Rspack', group: 'Tooling & quality' },
   { id: 'test', label: 'Testing', group: 'Tooling & quality' },
   { id: 'sec', label: 'Security upkeep', group: 'Tooling & quality' },
-];
+] as const satisfies readonly { id: string; label: string; group: SkillGroup }[];
+
+export type Skill = (typeof skills)[number];
+export type SkillId = Skill['id'];
 
 export const evidence: Evidence[] = [
   { company: 'Skyhawk Security', text: 'Led the end-to-end light and dark theme system across the product', skills: ['react'] },
@@ -149,8 +148,12 @@ export const caseStudies: CaseStudy[] = [
     problem: 'Every build took 6–8 minutes, and CI costs reflected it.',
     did: 'Moved the build from Webpack to Rspack.',
     result: 'Builds now finish in 1–2 minutes, and CI costs less to run.',
-    visual: 'build-bars',
-    bars: { before: '6–8 min', after: '1–2 min', afterPercent: 21 }, // midpoints: 1.5 of 7 minutes
+    visual: {
+      type: 'build-bars',
+      before: '6–8 min',
+      after: '1–2 min',
+      afterPercent: 21, // midpoints: 1.5 of 7 minutes
+    },
     links: [],
   },
   {
@@ -158,7 +161,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'System-wide light and dark themes',
     // TODO: add `problem` (what made theming hard) and `result` (screens covered, customer response)
     did: 'Led the end-to-end implementation of light and dark themes across the product.',
-    visual: 'themes',
+    visual: { type: 'themes' },
     links: [],
   },
   {
@@ -168,8 +171,10 @@ export const caseStudies: CaseStudy[] = [
     problem: '[Who needed to build models, and what was hard before]', // TODO
     did: 'Built an ML-powered UI for creating and editing predictive models.',
     result: '[Usage, time saved, or customers onboarded]', // TODO
-    visual: 'flow',
-    flow: ['Pick data', 'Choose target', 'Configure model', 'Predictions'], // TODO: match the real flow
+    visual: {
+      type: 'flow',
+      steps: ['Pick data', 'Choose target', 'Configure model', 'Predictions'], // TODO: match the real flow
+    },
     links: [],
   },
   {
@@ -179,8 +184,7 @@ export const caseStudies: CaseStudy[] = [
     problem: '[The real problem it solves, and for whom]',
     did: '[e.g. React + TypeScript front end, FastAPI back end, LLM calls, retrieval, evals]',
     result: '[Live demo, users, or what you learned]',
-    visual: 'screenshot',
-    imageAlt: 'Screenshot of the AI app',
+    visual: { type: 'screenshot', alt: 'Screenshot of the AI app' },
     featured: true,
     links: [
       { label: 'Live demo', href: '' }, // TODO

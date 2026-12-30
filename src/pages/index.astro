@@ -4,12 +4,6 @@ import Header from '../components/Header.astro';
 import Skills from '../components/Skills.tsx';
 import SelectedWork from '../components/SelectedWork.astro';
 import { courses, evidence, jobs, profile, skills, stats } from '../data/cv';
-
-const socials = [
-  { label: 'LinkedIn', href: profile.links.linkedin },
-  { label: 'GitHub', href: profile.links.github },
-  { label: 'Upwork', href: profile.links.upwork },
-].filter((s) => s.href);
 ---
 
 <Base>
@@ -108,7 +102,7 @@ const socials = [
           class="rounded-full bg-white px-5 py-3 font-medium text-ink hover:bg-accent-light">Download CV (PDF)</a
         >
         {
-          socials.map((s) => (
+          profile.links.map((s) => (
             <a
               href={s.href}
               target="_blank"

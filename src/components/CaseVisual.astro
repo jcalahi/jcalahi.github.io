@@ -1,32 +1,32 @@
 ---
-import type { CaseStudy } from '../data/cv';
+import type { Visual } from '../data/cv';
 
 type Props = {
-  study: CaseStudy;
+  visual: Visual;
 };
 
-const { study } = Astro.props;
+const { visual } = Astro.props;
 ---
 
 {
-  study.visual === 'build-bars' && (
+  visual.type === 'build-bars' && (
     <div class="flex aspect-video flex-col justify-center gap-5 bg-soft p-8">
       <div class="flex flex-col gap-2">
         <span class="text-[13px] text-muted">Webpack build</span>
         <div class="h-3.5 w-full rounded-full bg-[#b9b9b3]" />
-        <span class="font-display text-[22px] font-semibold text-muted">{study.bars?.before}</span>
+        <span class="font-display text-[22px] font-semibold text-muted">{visual.before}</span>
       </div>
       <div class="flex flex-col gap-2">
         <span class="text-[13px] text-muted">Rspack build</span>
-        <div class="h-3.5 rounded-full bg-accent" style={`width: ${study.bars?.afterPercent}%`} />
-        <span class="font-display text-[22px] font-semibold">{study.bars?.after}</span>
+        <div class="h-3.5 rounded-full bg-accent" style={`width: ${visual.afterPercent}%`} />
+        <span class="font-display text-[22px] font-semibold">{visual.after}</span>
       </div>
     </div>
   )
 }
 
 {
-  study.visual === 'themes' && (
+  visual.type === 'themes' && (
     <div aria-hidden="true" class="grid aspect-video grid-cols-2">
       {[
         { bg: 'bg-white border-r border-[#e6e6e1]', head: 'bg-ink', line: 'bg-[#d4d4cf]', box: 'border-[#e6e6e1]', btn: 'bg-accent' },
@@ -45,9 +45,9 @@ const { study } = Astro.props;
 }
 
 {
-  study.visual === 'flow' && (
+  visual.type === 'flow' && (
     <ol class="flex aspect-video flex-col items-center justify-center gap-1 bg-soft p-5 text-sm font-medium">
-      {study.flow?.map((step, i, all) => (
+      {visual.steps.map((step, i, all) => (
         <>
           <li
             class={`min-w-40 rounded-[10px] px-4 py-2 text-center ${
@@ -68,9 +68,9 @@ const { study } = Astro.props;
 }
 
 {
-  study.visual === 'screenshot' &&
-    (study.image ? (
-      <img src={study.image} alt={study.imageAlt ?? ''} class="aspect-video w-full object-cover" loading="lazy" />
+  visual.type === 'screenshot' &&
+    (visual.image ? (
+      <img src={visual.image} alt={visual.alt} class="aspect-video w-full object-cover" loading="lazy" />
     ) : (
       <div class="flex aspect-video items-center justify-center bg-[#262624] text-sm text-[#b5b5b0]">
         Screenshot coming soon

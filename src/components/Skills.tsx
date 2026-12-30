@@ -1,17 +1,15 @@
 import { useState } from 'react';
-import type { Evidence, Skill, SkillGroup } from '../data/cv';
+import { skillGroups, type Evidence, type Skill, type SkillId } from '../data/cv';
 
 type Props = {
-  skills: Skill[];
+  skills: readonly Skill[];
   evidence: Evidence[];
 };
 
-const GROUPS: SkillGroup[] = ['Frontend', 'Backend', 'AI engineering', 'Tooling & quality'];
-
 export default function Skills({ skills, evidence }: Props) {
-  const [picked, setPicked] = useState('react');
+  const [picked, setPicked] = useState<SkillId>('react');
 
-  const counts = new Map<string, number>();
+  const counts = new Map<SkillId, number>();
   for (const e of evidence) {
     for (const id of e.skills) counts.set(id, (counts.get(id) ?? 0) + 1);
   }
@@ -22,7 +20,7 @@ export default function Skills({ skills, evidence }: Props) {
   return (
     <div className="flex flex-wrap items-start gap-12">
       <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-8">
-        {GROUPS.map((group) => (
+        {skillGroups.map((group) => (
           <div key={group} className="flex flex-col gap-3.5">
             <h3 className="text-[13px] font-semibold tracking-[0.08em] text-muted uppercase">{group}</h3>
             <div className="flex flex-wrap gap-2.5">

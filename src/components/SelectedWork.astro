@@ -1,14 +1,14 @@
 ---
 import { caseStudies } from '../data/cv';
 import CaseVisual from './CaseVisual.astro';
+import Container from './Container.astro';
+import SectionHeading from './SectionHeading.astro';
 
 const published = caseStudies.filter((s) => !s.draft);
 ---
 
-<section id="work" class="mx-auto flex max-w-[1120px] flex-col gap-10 px-8 pt-22">
-  <div class="flex flex-wrap items-end justify-between gap-4">
-    <h2 class="font-display text-[44px] leading-[1.05] font-semibold tracking-[-0.03em]">Selected work</h2>
-  </div>
+<Container as="section" id="work" class="flex flex-col gap-10 pt-22">
+  <SectionHeading>Selected work</SectionHeading>
   <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] gap-8">
     {
       published.map((s) => {
@@ -60,4 +60,4 @@ const published = caseStudies.filter((s) => !s.draft);
       })
     }
   </div>
-</section>
+</Container>

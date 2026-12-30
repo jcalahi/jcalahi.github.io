@@ -1,0 +1,38 @@
+---
+import { profile } from '../data/cv';
+import Container from './Container.astro';
+---
+
+<footer id="contact" class="bg-ink text-white">
+  <Container class="flex flex-col gap-7 py-24">
+    <h2 class="font-display text-[clamp(40px,6vw,72px)] leading-none font-semibold tracking-[-0.035em]">
+      Let’s build something.
+    </h2>
+    <a
+      href={`mailto:${profile.email}`}
+      class="w-fit text-2xl font-medium text-white underline underline-offset-[6px] hover:text-accent-light"
+    >
+      {profile.email}
+    </a>
+    <div class="flex flex-wrap gap-3">
+      <a
+        href={profile.cvPdf}
+        download
+        class="rounded-full bg-white px-5 py-3 font-medium text-ink hover:bg-accent-light">Download CV (PDF)</a
+      >
+      {
+        profile.links.map((s) => (
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full border border-[#5a5a57] px-5 py-3 text-white hover:border-white"
+          >
+            {s.label}
+          </a>
+        ))
+      }
+    </div>
+    <p class="mt-6 text-sm text-[#a3a39e]">{profile.availability}</p>
+  </Container>
+</footer>

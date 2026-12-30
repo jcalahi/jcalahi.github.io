@@ -1,120 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
-import Skills from '../components/Skills.tsx';
+import SkillsSection from '../components/SkillsSection.astro';
+import Stats from '../components/Stats.astro';
 import SelectedWork from '../components/SelectedWork.astro';
-import { courses, evidence, jobs, profile, skills, stats } from '../data/cv';
+import Experience from '../components/Experience.astro';
+import Coursework from '../components/Coursework.astro';
+import Contact from '../components/Contact.astro';
 ---
 
 <Base>
   <Header />
-
-  <section id="skills" class="border-y border-[#e6e6e1] bg-white">
-    <div class="mx-auto flex max-w-[1120px] flex-col gap-10 px-8 pt-16 pb-22">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <h2 class="font-display text-[44px] leading-[1.05] font-semibold tracking-[-0.03em]">Skills, with receipts.</h2>
-        <p class="text-[15px] text-muted">Pick a skill to see where I used or studied it.</p>
-      </div>
-      <Skills client:visible skills={skills} evidence={evidence} />
-    </div>
-  </section>
-
-  <div class="mx-auto max-w-[1120px] px-8 pt-18">
-    <dl class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] border-t border-line">
-      {
-        stats.map((s) => (
-          <div class="flex flex-col-reverse pt-6 pr-6">
-            <dt class="mt-2 text-sm text-muted">{s.label}</dt>
-            <dd class="font-display text-5xl leading-none font-semibold tracking-[-0.03em]">{s.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
-  </div>
-
+  <SkillsSection />
+  <Stats />
   <SelectedWork />
-
-  <section id="experience" class="mx-auto flex max-w-[1120px] flex-col gap-8 px-8 py-22">
-    <h2 class="font-display text-[44px] leading-[1.05] font-semibold tracking-[-0.03em]">Experience</h2>
-    <ol class="flex flex-col">
-      {
-        jobs.map((j) => (
-          <li class="grid gap-x-12 gap-y-4 border-t border-line py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <div class="flex flex-col gap-1">
-              <h3 class="font-display text-[22px] leading-tight font-semibold tracking-[-0.02em]">{j.company}</h3>
-              <p class="font-medium">{j.role}</p>
-              <p class="text-sm text-muted tabular-nums">{j.dates}</p>
-              <p class="text-sm text-muted">{j.location}</p>
-            </div>
-            <ul class="flex list-disc flex-col gap-2 pl-5 text-body marker:text-muted">
-              {j.highlights.map((h) => (
-                <li>{h}</li>
-              ))}
-            </ul>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <section id="coursework" class="border-t border-[#e6e6e1] bg-white">
-    <div class="mx-auto grid max-w-[1120px] gap-x-12 gap-y-14 px-8 py-18 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-      <div class="flex flex-col gap-6">
-        <h2 class="font-display text-[32px] leading-[1.1] font-semibold tracking-[-0.03em]">AI engineering coursework</h2>
-        <ul class="flex flex-col gap-5">
-          {
-            courses.map((c) => (
-              <li>
-                <p class="font-medium">{c.title}</p>
-                <p class="text-sm text-muted">{c.by}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div class="flex flex-col gap-6">
-        <h2 class="font-display text-[32px] leading-[1.1] font-semibold tracking-[-0.03em]">Education</h2>
-        <div>
-          <p class="font-medium">{profile.education.course}</p>
-          <p class="text-body">{profile.education.school}</p>
-          <p class="text-sm text-muted tabular-nums">{profile.education.dates}</p>
-          <p class="text-sm text-muted">{profile.education.note}</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer id="contact" class="bg-ink text-white">
-    <div class="mx-auto flex max-w-[1120px] flex-col gap-7 px-8 py-24">
-      <h2 class="font-display text-[clamp(40px,6vw,72px)] leading-none font-semibold tracking-[-0.035em]">
-        Let’s build something.
-      </h2>
-      <a
-        href={`mailto:${profile.email}`}
-        class="w-fit text-2xl font-medium text-white underline underline-offset-[6px] hover:text-accent-light"
-      >
-        {profile.email}
-      </a>
-      <div class="flex flex-wrap gap-3">
-        <a
-          href={profile.cvPdf}
-          download
-          class="rounded-full bg-white px-5 py-3 font-medium text-ink hover:bg-accent-light">Download CV (PDF)</a
-        >
-        {
-          profile.links.map((s) => (
-            <a
-              href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="rounded-full border border-[#5a5a57] px-5 py-3 text-white hover:border-white"
-            >
-              {s.label}
-            </a>
-          ))
-        }
-      </div>
-      <p class="mt-6 text-sm text-[#a3a39e]">{profile.availability}</p>
-    </div>
-  </footer>
+  <Experience />
+  <Coursework />
+  <Contact />
 </Base>

@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes, HTMLTag } from 'astro/types';
+
+/** Centers content at the site's page width. Extra classes and attributes pass through. */
+type Props = HTMLAttributes<'div'> & {
+  as?: HTMLTag;
+};
+
+const { as: Tag = 'div', class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={['mx-auto max-w-[1120px] px-8', className]} {...rest}><slot /></Tag>

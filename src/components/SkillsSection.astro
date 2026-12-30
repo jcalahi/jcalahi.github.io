@@ -1,0 +1,16 @@
+---
+import { evidence, skills } from '../data/cv';
+import Container from './Container.astro';
+import SectionHeading from './SectionHeading.astro';
+import Skills from './Skills.tsx';
+---
+
+<section id="skills" class="border-y border-line-soft bg-white">
+  <Container class="flex flex-col gap-10 pt-16 pb-22">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <SectionHeading>Skills, with receipts.</SectionHeading>
+      <p class="text-[15px] text-muted">Pick a skill to see where I used or studied it.</p>
+    </div>
+    <Skills client:visible skills={skills} evidence={evidence} />
+  </Container>
+</section>
